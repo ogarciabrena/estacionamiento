@@ -26,301 +26,137 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-    overflow-x: hidden;
+    background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden;
   }
-
-  /* ─── SCREENS ─── */
   .screen { display: none; min-height: 100vh; }
   .screen.active { display: flex; flex-direction: column; }
 
-  /* ─── PIN SCREEN ─── */
-  #screen-pin {
-    align-items: center;
-    justify-content: center;
-    padding: 2rem;
-    background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%);
-  }
+  /* PIN */
+  #screen-pin { align-items: center; justify-content: center; padding: 2rem; background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 100%); }
   .pin-logo { text-align: center; margin-bottom: 2rem; }
   .pin-logo .icon { font-size: 3rem; }
-  .pin-logo h1 { font-size: 1.5rem; font-weight: 700; color: var(--text); margin-top: .5rem; }
+  .pin-logo h1 { font-size: 1.5rem; font-weight: 700; margin-top: .5rem; }
   .pin-logo p { font-size: .85rem; color: var(--text-muted); }
-  .pin-display {
-    display: flex; gap: .75rem; margin-bottom: 1.5rem;
-    justify-content: center;
-  }
-  .pin-dot {
-    width: 16px; height: 16px; border-radius: 50%;
-    border: 2px solid var(--border);
-    background: transparent;
-    transition: all .2s;
-  }
+  .pin-display { display: flex; gap: .75rem; margin-bottom: 1.5rem; justify-content: center; }
+  .pin-dot { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--border); background: transparent; transition: all .2s; }
   .pin-dot.filled { background: var(--primary); border-color: var(--primary); }
-  .pin-role-tabs {
-    display: flex; gap: .5rem; margin-bottom: 1.5rem;
-    background: var(--surface2); border-radius: 10px; padding: 4px;
-    width: 100%; max-width: 280px;
-  }
-  .pin-role-tab {
-    flex: 1; padding: .5rem; border: none; border-radius: 8px;
-    background: transparent; color: var(--text-muted);
-    font-size: .85rem; cursor: pointer; transition: all .2s;
-  }
+  .pin-role-tabs { display: flex; gap: .5rem; margin-bottom: 1.5rem; background: var(--surface2); border-radius: 10px; padding: 4px; width: 100%; max-width: 280px; }
+  .pin-role-tab { flex: 1; padding: .5rem; border: none; border-radius: 8px; background: transparent; color: var(--text-muted); font-size: .85rem; cursor: pointer; transition: all .2s; }
   .pin-role-tab.active { background: var(--primary); color: #fff; font-weight: 600; }
-  .numpad {
-    display: grid; grid-template-columns: repeat(3, 1fr);
-    gap: .75rem; width: 100%; max-width: 280px;
-  }
-  .numpad-btn {
-    aspect-ratio: 1; border: none; border-radius: var(--radius);
-    background: var(--surface); color: var(--text);
-    font-size: 1.4rem; font-weight: 600; cursor: pointer;
-    transition: all .15s; active: background: var(--border);
-    -webkit-tap-highlight-color: transparent;
-  }
+  .numpad { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; width: 100%; max-width: 280px; }
+  .numpad-btn { aspect-ratio: 1; border: none; border-radius: var(--radius); background: var(--surface); color: var(--text); font-size: 1.4rem; font-weight: 600; cursor: pointer; transition: all .15s; -webkit-tap-highlight-color: transparent; }
   .numpad-btn:active { background: var(--primary); transform: scale(.95); }
   .numpad-btn.del { background: var(--surface2); font-size: 1.1rem; }
   .numpad-btn.ok { background: var(--primary); color: #fff; }
   .pin-error { color: var(--danger); font-size: .85rem; margin-top: 1rem; text-align: center; min-height: 1.2rem; }
 
-  /* ─── HEADER ─── */
-  .app-header {
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    padding: .75rem 1rem;
-    display: flex; align-items: center; justify-content: space-between;
-    position: sticky; top: 0; z-index: 100;
-  }
+  /* HEADER */
+  .app-header { background: var(--surface); border-bottom: 1px solid var(--border); padding: .75rem 1rem; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; }
   .app-header h2 { font-size: 1rem; font-weight: 700; }
-  .app-header .role-badge {
-    font-size: .7rem; padding: .2rem .6rem; border-radius: 20px;
-    background: var(--primary); color: #fff; font-weight: 600;
-  }
-  .btn-icon {
-    background: none; border: none; color: var(--text-muted);
-    font-size: 1.2rem; cursor: pointer; padding: .3rem;
-  }
+  .role-badge { font-size: .7rem; padding: .2rem .6rem; border-radius: 20px; background: var(--primary); color: #fff; font-weight: 600; }
+  .btn-icon { background: none; border: none; color: var(--text-muted); font-size: 1.2rem; cursor: pointer; padding: .3rem; }
+  .sync-row { display: flex; align-items: center; gap: .3rem; margin-top: .1rem; }
+  .sync-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); display: inline-block; }
+  .sync-dot.offline { background: var(--warning); }
+  .sync-dot.syncing { background: var(--primary); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+  .sync-text { font-size: .72rem; color: var(--text-muted); }
 
-  /* ─── TABS ─── */
-  .tabs {
-    display: flex;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-  }
-  .tab-btn {
-    flex: 1; padding: .75rem .5rem; border: none;
-    background: transparent; color: var(--text-muted);
-    font-size: .8rem; font-weight: 500; cursor: pointer;
-    border-bottom: 2px solid transparent; transition: all .2s;
-    -webkit-tap-highlight-color: transparent;
-  }
+  /* TABS */
+  .tabs { display: flex; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .tab-btn { flex: 1; padding: .75rem .5rem; border: none; background: transparent; color: var(--text-muted); font-size: .8rem; font-weight: 500; cursor: pointer; border-bottom: 2px solid transparent; transition: all .2s; -webkit-tap-highlight-color: transparent; }
   .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
 
-  /* ─── CONTENT ─── */
+  /* CONTENT */
   .content { flex: 1; padding: 1rem; overflow-y: auto; }
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; margin-bottom: 1rem; }
+  .card-title { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--text-muted); margin-bottom: .75rem; font-weight: 600; }
 
-  /* ─── CARDS ─── */
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1rem; margin-bottom: 1rem;
-  }
-  .card-title {
-    font-size: .75rem; text-transform: uppercase;
-    letter-spacing: .08em; color: var(--text-muted);
-    margin-bottom: .75rem; font-weight: 600;
-  }
-
-  /* ─── FORM ─── */
+  /* FORM */
   .form-group { margin-bottom: .85rem; }
-  .form-label {
-    display: block; font-size: .78rem; font-weight: 600;
-    color: var(--text-muted); margin-bottom: .3rem;
-    text-transform: uppercase; letter-spacing: .05em;
-  }
-  .form-control {
-    width: 100%; padding: .65rem .85rem;
-    background: var(--surface2); border: 1px solid var(--border);
-    border-radius: 10px; color: var(--text);
-    font-size: 1rem; outline: none; transition: border .2s;
-    -webkit-appearance: none;
-  }
+  .form-label { display: block; font-size: .78rem; font-weight: 600; color: var(--text-muted); margin-bottom: .3rem; text-transform: uppercase; letter-spacing: .05em; }
+  .form-control { width: 100%; padding: .65rem .85rem; background: var(--surface2); border: 1px solid var(--border); border-radius: 10px; color: var(--text); font-size: 1rem; outline: none; transition: border .2s; -webkit-appearance: none; }
   .form-control:focus { border-color: var(--primary); }
   select.form-control option { background: var(--surface2); }
-
   .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
 
-  /* ─── BUTTONS ─── */
-  .btn {
-    width: 100%; padding: .85rem; border: none; border-radius: var(--radius);
-    font-size: 1rem; font-weight: 700; cursor: pointer;
-    transition: all .2s; -webkit-tap-highlight-color: transparent;
-    letter-spacing: .02em;
-  }
+  /* BUTTONS */
+  .btn { width: 100%; padding: .85rem; border: none; border-radius: var(--radius); font-size: 1rem; font-weight: 700; cursor: pointer; transition: all .2s; -webkit-tap-highlight-color: transparent; }
+  .btn:disabled { opacity: .5; cursor: not-allowed; }
   .btn-primary { background: var(--primary); color: #fff; }
-  .btn-primary:active { background: var(--primary-dark); transform: scale(.98); }
+  .btn-primary:active:not(:disabled) { background: var(--primary-dark); transform: scale(.98); }
   .btn-success { background: var(--success); color: #fff; }
   .btn-danger { background: var(--danger); color: #fff; }
-  .btn-outline {
-    background: transparent; color: var(--primary);
-    border: 2px solid var(--primary);
-  }
-  .btn-sm {
-    width: auto; padding: .4rem .85rem;
-    font-size: .82rem; border-radius: 8px;
-  }
+  .btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--primary); }
+  .btn-sm { width: auto; padding: .4rem .85rem; font-size: .82rem; border-radius: 8px; }
   .btn-mt { margin-top: .75rem; }
 
-  /* ─── TOGGLE ─── */
-  .toggle-row {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: .5rem 0;
-  }
+  /* TOGGLE */
+  .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: .5rem 0; }
   .toggle-label { font-size: .9rem; }
-  .toggle {
-    position: relative; width: 44px; height: 24px;
-  }
+  .toggle { position: relative; width: 44px; height: 24px; }
   .toggle input { opacity: 0; width: 0; height: 0; }
-  .toggle-slider {
-    position: absolute; inset: 0; background: var(--border);
-    border-radius: 24px; cursor: pointer; transition: .3s;
-  }
-  .toggle-slider:before {
-    content: ''; position: absolute;
-    width: 18px; height: 18px; left: 3px; top: 3px;
-    background: #fff; border-radius: 50%; transition: .3s;
-  }
+  .toggle-slider { position: absolute; inset: 0; background: var(--border); border-radius: 24px; cursor: pointer; transition: .3s; }
+  .toggle-slider:before { content: ''; position: absolute; width: 18px; height: 18px; left: 3px; top: 3px; background: #fff; border-radius: 50%; transition: .3s; }
   .toggle input:checked + .toggle-slider { background: var(--success); }
   .toggle input:checked + .toggle-slider:before { transform: translateX(20px); }
 
-  /* ─── SEARCH FOLIO ─── */
-  .folio-search {
-    display: flex; gap: .5rem; margin-bottom: 1rem;
-  }
+  /* SALIDA */
+  .folio-search { display: flex; gap: .5rem; margin-bottom: 1rem; }
   .folio-search .form-control { flex: 1; margin: 0; }
-  .folio-search .btn { width: auto; padding: .65rem 1rem; }
-
-  /* ─── TICKET RESULT ─── */
-  .ticket-result {
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: 1rem; margin-bottom: 1rem;
-  }
-  .ticket-header {
-    display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: .75rem;
-  }
+  .ticket-result { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; margin-bottom: 1rem; }
+  .ticket-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: .75rem; }
   .folio-big { font-size: 1.4rem; font-weight: 800; color: var(--primary); }
-  .status-badge {
-    font-size: .72rem; padding: .2rem .6rem; border-radius: 20px; font-weight: 700;
-  }
+  .status-badge { font-size: .72rem; padding: .2rem .6rem; border-radius: 20px; font-weight: 700; }
   .status-abierto { background: rgba(245,158,11,.2); color: var(--warning); }
   .status-cerrado { background: rgba(16,185,129,.2); color: var(--success); }
-  .ticket-row {
-    display: flex; justify-content: space-between;
-    font-size: .85rem; padding: .25rem 0;
-    border-bottom: 1px solid var(--border);
-  }
+  .ticket-row { display: flex; justify-content: space-between; font-size: .85rem; padding: .25rem 0; border-bottom: 1px solid var(--border); }
   .ticket-row:last-child { border: none; }
   .ticket-row .label { color: var(--text-muted); }
   .ticket-row .value { font-weight: 600; }
-  .cobro-box {
-    background: var(--primary);
-    border-radius: var(--radius); padding: 1rem;
-    text-align: center; margin: .75rem 0;
-  }
+  .cobro-box { background: var(--primary); border-radius: var(--radius); padding: 1rem; text-align: center; margin: .75rem 0; }
   .cobro-box .label { font-size: .8rem; opacity: .8; }
   .cobro-box .amount { font-size: 2.2rem; font-weight: 800; }
 
-  /* ─── TICKETS LIST ─── */
-  .ticket-item {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius);
-    padding: .85rem; margin-bottom: .6rem;
-    display: flex; align-items: center; gap: .75rem;
-    cursor: pointer; transition: border .15s;
-  }
+  /* LISTAS */
+  .ticket-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: .85rem; margin-bottom: .6rem; display: flex; align-items: center; gap: .75rem; cursor: pointer; transition: border .15s; }
   .ticket-item:active { border-color: var(--primary); }
-  .ticket-item .folio { font-weight: 800; font-size: 1rem; color: var(--primary); min-width: 80px; }
+  .ticket-item .folio { font-weight: 800; font-size: 1rem; color: var(--primary); min-width: 88px; }
   .ticket-item .details { flex: 1; }
   .ticket-item .placa { font-size: .85rem; font-weight: 600; }
   .ticket-item .tiempo { font-size: .75rem; color: var(--text-muted); }
   .ticket-item .monto { font-weight: 700; color: var(--success); white-space: nowrap; }
 
-  /* ─── STATS ─── */
+  /* STATS */
   .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: 1rem; }
-  .stat-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: var(--radius); padding: .85rem; text-align: center;
-  }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: .85rem; text-align: center; }
   .stat-card .stat-value { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
   .stat-card .stat-label { font-size: .72rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: .05em; margin-top: .2rem; }
 
-  /* ─── TARIFAS ADMIN ─── */
-  .tarifa-item {
-    display: flex; align-items: center; gap: .75rem;
-    padding: .6rem 0; border-bottom: 1px solid var(--border);
-  }
+  /* TARIFAS */
+  .tarifa-item { display: flex; align-items: center; gap: .75rem; padding: .6rem 0; border-bottom: 1px solid var(--border); }
   .tarifa-item:last-child { border: none; }
   .tarifa-item .tipo { flex: 1; font-size: .9rem; }
-  .tarifa-input {
-    width: 80px; padding: .4rem .6rem;
-    background: var(--surface2); border: 1px solid var(--border);
-    border-radius: 8px; color: var(--text); font-size: .95rem;
-    text-align: right; outline: none;
-  }
+  .tarifa-input { width: 80px; padding: .4rem .6rem; background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: .95rem; text-align: right; outline: none; }
   .tarifa-input:focus { border-color: var(--primary); }
 
-  /* ─── OFFLINE BADGE ─── */
-  .offline-bar {
-    background: var(--warning); color: #000;
-    text-align: center; font-size: .78rem; font-weight: 700;
-    padding: .3rem; display: none;
-  }
+  /* OFFLINE */
+  .offline-bar { background: var(--warning); color: #000; text-align: center; font-size: .78rem; font-weight: 700; padding: .3rem; display: none; }
   .offline-bar.show { display: block; }
 
-  /* ─── SYNC INDICATOR ─── */
-  .sync-dot {
-    width: 8px; height: 8px; border-radius: 50%;
-    background: var(--success); display: inline-block; margin-right: .4rem;
-  }
-  .sync-dot.offline { background: var(--warning); }
-  .sync-text { font-size: .72rem; color: var(--text-muted); }
-
-  /* ─── PRINT PREVIEW ─── */
-  .print-preview {
-    background: #fff; color: #000;
-    border-radius: 8px; padding: 1rem;
-    font-family: 'Courier New', monospace;
-    font-size: .75rem; white-space: pre;
-    margin: .75rem 0; overflow-x: auto;
-  }
-
+  /* MISC */
+  .print-preview { background: #fff; color: #000; border-radius: 8px; padding: 1rem; font-family: 'Courier New', monospace; font-size: .75rem; white-space: pre; margin: .75rem 0; overflow-x: auto; }
   .empty-state { text-align: center; padding: 2rem; color: var(--text-muted); }
   .empty-state .icon { font-size: 2.5rem; margin-bottom: .5rem; }
-
-  @media (prefers-color-scheme: light) {
-    :root {
-      --bg: #f1f5f9; --surface: #fff; --surface2: #f8fafc;
-      --border: #e2e8f0; --text: #1e293b; --text-muted: #64748b;
-    }
-  }
+  .spinner { text-align:center; padding:2rem; color:var(--text-muted); font-size:.9rem; }
+  .badge-live { display:inline-block; background:rgba(16,185,129,.15); color:var(--success); font-size:.7rem; padding:.1rem .5rem; border-radius:20px; font-weight:700; margin-left:.4rem; vertical-align:middle; }
 </style>
 </head>
 <body>
 
-<!-- OFFLINE BAR -->
-<div class="offline-bar" id="offline-bar">📡 Sin conexión — operando en modo offline</div>
+<div class="offline-bar" id="offline-bar">📡 Sin conexión — modo offline activo</div>
 
-<!-- ══════════════════════════════════
-     SCREEN: PIN
-══════════════════════════════════ -->
+<!-- PIN -->
 <div class="screen active" id="screen-pin">
   <div class="pin-logo">
     <div class="icon">🅿️</div>
@@ -328,10 +164,10 @@
     <p>Control de estacionamiento</p>
   </div>
   <div class="pin-role-tabs">
-    <button class="pin-role-tab active" onclick="selectRole('operador')">Operador</button>
-    <button class="pin-role-tab" onclick="selectRole('admin')">Administrador</button>
+    <button class="pin-role-tab active" onclick="selectRole('operador',this)">Operador</button>
+    <button class="pin-role-tab" onclick="selectRole('admin',this)">Administrador</button>
   </div>
-  <div class="pin-display" id="pin-display">
+  <div class="pin-display">
     <div class="pin-dot" id="d0"></div>
     <div class="pin-dot" id="d1"></div>
     <div class="pin-dot" id="d2"></div>
@@ -354,30 +190,27 @@
   <div class="pin-error" id="pin-error"></div>
 </div>
 
-<!-- ══════════════════════════════════
-     SCREEN: OPERADOR
-══════════════════════════════════ -->
+<!-- OPERADOR -->
 <div class="screen" id="screen-operador">
   <div class="app-header">
     <div>
-      <h2>🅿️ EstacionaOGB</h2>
-      <div style="display:flex;align-items:center;gap:.3rem;margin-top:.1rem;">
+      <h2>🅿️ EstacionaOGB <span class="badge-live">● LIVE</span></h2>
+      <div class="sync-row">
         <span class="sync-dot" id="sync-dot"></span>
-        <span class="sync-text" id="sync-text">Conectado</span>
+        <span class="sync-text" id="sync-text">Conectando...</span>
       </div>
     </div>
-    <div style="display:flex;align-items:center;gap:.5rem;">
+    <div style="display:flex;align-items:center;gap:.5rem">
       <span class="role-badge">Operador</span>
-      <button class="btn-icon" onclick="logout()" title="Cerrar sesión">🚪</button>
+      <button class="btn-icon" onclick="logout()">🚪</button>
     </div>
   </div>
   <div class="tabs">
-    <button class="tab-btn active" onclick="opTab('entrada')">🚗 Entrada</button>
-    <button class="tab-btn" onclick="opTab('salida')">🏁 Salida</button>
-    <button class="tab-btn" onclick="opTab('activos')">📋 Activos</button>
+    <button class="tab-btn active" onclick="opTab('entrada',this)">🚗 Entrada</button>
+    <button class="tab-btn" onclick="opTab('salida',this)">🏁 Salida</button>
+    <button class="tab-btn" onclick="opTab('activos',this)">📋 Activos</button>
   </div>
 
-  <!-- TAB ENTRADA -->
   <div class="content" id="tab-entrada">
     <div class="card">
       <div class="card-title">Registro de Entrada</div>
@@ -399,27 +232,17 @@
         </div>
       </div>
       <div class="form-group">
-        <label class="form-label">Placa / VIN (últimos 4 dígitos) *</label>
-        <input class="form-control" id="in-placa" type="text" placeholder="Ej: ABC-123 o VIN: 4G2F" autocomplete="off" style="text-transform:uppercase">
+        <label class="form-label">Placa / VIN (últimos 4) *</label>
+        <input class="form-control" id="in-placa" type="text" placeholder="ABC-123 o VIN: 4G2F" autocomplete="off" style="text-transform:uppercase">
       </div>
       <div class="form-row">
-        <div class="form-group">
-          <div class="toggle-row">
-            <span class="toggle-label">¿Dejó llaves?</span>
-            <label class="toggle">
-              <input type="checkbox" id="in-llaves">
-              <span class="toggle-slider"></span>
-            </label>
-          </div>
+        <div class="toggle-row">
+          <span class="toggle-label">¿Dejó llaves?</span>
+          <label class="toggle"><input type="checkbox" id="in-llaves"><span class="toggle-slider"></span></label>
         </div>
-        <div class="form-group">
-          <div class="toggle-row">
-            <span class="toggle-label">Valet/Pensión</span>
-            <label class="toggle">
-              <input type="checkbox" id="in-pension">
-              <span class="toggle-slider"></span>
-            </label>
-          </div>
+        <div class="toggle-row">
+          <span class="toggle-label">Pensión/Valet</span>
+          <label class="toggle"><input type="checkbox" id="in-pension"><span class="toggle-slider"></span></label>
         </div>
       </div>
       <div class="form-group">
@@ -428,114 +251,93 @@
       </div>
       <div class="form-group">
         <label class="form-label">Teléfono (opcional)</label>
-        <input class="form-control" id="in-tel" type="tel" placeholder="Ej: 951 000 0000">
+        <input class="form-control" id="in-tel" type="tel" placeholder="951 000 0000">
       </div>
       <div class="form-group">
         <label class="form-label">Observaciones (opcional)</label>
         <input class="form-control" id="in-obs" type="text" placeholder="Rayón en puerta, etc." autocomplete="off">
       </div>
-      <button class="btn btn-primary btn-mt" onclick="registrarEntrada()">
+      <button class="btn btn-primary btn-mt" id="btn-entrada" onclick="registrarEntrada()">
         🎫 Generar Ticket de Entrada
       </button>
     </div>
+    <div id="ticket-entrada-preview"></div>
   </div>
 
-  <!-- TAB SALIDA -->
   <div class="content" id="tab-salida" style="display:none">
     <div class="card">
-      <div class="card-title">Buscar Ticket</div>
+      <div class="card-title">Buscar por folio</div>
       <div class="folio-search">
-        <input class="form-control" id="folio-buscar" type="text" placeholder="Folio ej: EST-00012" style="text-transform:uppercase" autocomplete="off">
+        <input class="form-control" id="folio-buscar" type="text" placeholder="EST-00001" style="text-transform:uppercase" autocomplete="off">
         <button class="btn btn-primary btn-sm" onclick="buscarFolio()">🔍</button>
       </div>
     </div>
     <div id="salida-result"></div>
   </div>
 
-  <!-- TAB ACTIVOS -->
   <div class="content" id="tab-activos" style="display:none">
-    <div id="activos-list"></div>
+    <div id="activos-list"><div class="spinner">🔄 Cargando en tiempo real...</div></div>
   </div>
 </div>
 
-<!-- ══════════════════════════════════
-     SCREEN: ADMIN
-══════════════════════════════════ -->
+<!-- ADMIN -->
 <div class="screen" id="screen-admin">
   <div class="app-header">
     <div>
-      <h2>⚙️ Administración</h2>
-      <div style="display:flex;align-items:center;gap:.3rem;margin-top:.1rem;">
+      <h2>⚙️ Administración <span class="badge-live">● LIVE</span></h2>
+      <div class="sync-row">
         <span class="sync-dot" id="sync-dot-admin"></span>
-        <span class="sync-text" id="sync-text-admin">Conectado</span>
+        <span class="sync-text" id="sync-text-admin">Conectando...</span>
       </div>
     </div>
-    <div style="display:flex;align-items:center;gap:.5rem;">
+    <div style="display:flex;align-items:center;gap:.5rem">
       <span class="role-badge" style="background:var(--warning);color:#000">Admin</span>
       <button class="btn-icon" onclick="logout()">🚪</button>
     </div>
   </div>
   <div class="tabs">
-    <button class="tab-btn active" onclick="adTab('resumen')">📊 Resumen</button>
-    <button class="tab-btn" onclick="adTab('historial')">📋 Historial</button>
-    <button class="tab-btn" onclick="adTab('tarifas')">💰 Tarifas</button>
-    <button class="tab-btn" onclick="adTab('config')">🔧 Config</button>
+    <button class="tab-btn active" onclick="adTab('resumen',this)">📊 Resumen</button>
+    <button class="tab-btn" onclick="adTab('historial',this)">📋 Historial</button>
+    <button class="tab-btn" onclick="adTab('tarifas',this)">💰 Tarifas</button>
+    <button class="tab-btn" onclick="adTab('config',this)">🔧 Config</button>
   </div>
 
-  <!-- TAB RESUMEN -->
   <div class="content" id="tab-resumen">
     <div class="stats-grid">
-      <div class="stat-card">
-        <div class="stat-value" id="stat-activos">0</div>
-        <div class="stat-label">Activos ahora</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value" id="stat-hoy">0</div>
-        <div class="stat-label">Tickets hoy</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value" id="stat-ingreso">$0</div>
-        <div class="stat-label">Ingreso hoy</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-value" id="stat-promedio">0m</div>
-        <div class="stat-label">Tiempo prom.</div>
-      </div>
+      <div class="stat-card"><div class="stat-value" id="stat-activos">—</div><div class="stat-label">Activos ahora</div></div>
+      <div class="stat-card"><div class="stat-value" id="stat-hoy">—</div><div class="stat-label">Tickets hoy</div></div>
+      <div class="stat-card"><div class="stat-value" id="stat-ingreso">—</div><div class="stat-label">Ingreso hoy</div></div>
+      <div class="stat-card"><div class="stat-value" id="stat-promedio">—</div><div class="stat-label">Tiempo prom.</div></div>
     </div>
-    <button class="btn btn-outline" onclick="cargarResumen()">🔄 Actualizar</button>
+    <p style="font-size:.75rem;color:var(--text-muted);text-align:center;margin-top:.5rem">Se actualiza automáticamente en tiempo real</p>
+    <div id="resumen-activos-list" style="margin-top:1rem"></div>
   </div>
 
-  <!-- TAB HISTORIAL -->
   <div class="content" id="tab-historial" style="display:none">
-    <div style="display:flex;gap:.5rem;margin-bottom:1rem;">
+    <div style="display:flex;gap:.5rem;margin-bottom:1rem">
       <input class="form-control" id="filtro-fecha" type="date" style="flex:1">
-      <button class="btn btn-primary btn-sm" onclick="filtrarHistorial()">Filtrar</button>
+      <button class="btn btn-primary btn-sm" onclick="filtrarHistorial()">Ver</button>
     </div>
     <div id="historial-list"></div>
   </div>
 
-  <!-- TAB TARIFAS -->
   <div class="content" id="tab-tarifas" style="display:none">
     <div class="card">
-      <div class="card-title">Tarifas por hora (MXN)</div>
+      <div class="card-title">Tarifa por hora (MXN)</div>
       <div id="tarifas-list"></div>
-      <button class="btn btn-success btn-mt" onclick="guardarTarifas()">💾 Guardar Tarifas</button>
+      <button class="btn btn-success btn-mt" onclick="guardarTarifas()">💾 Guardar tarifas</button>
     </div>
     <div class="card">
-      <div class="card-title">Fracción mínima</div>
-      <div class="form-group">
-        <label class="form-label">Cobrar mínimo de (minutos)</label>
-        <select class="form-control" id="fraccion-min">
-          <option value="15">15 minutos</option>
-          <option value="30" selected>30 minutos</option>
-          <option value="60">1 hora completa</option>
-        </select>
-      </div>
-      <button class="btn btn-success" onclick="guardarConfig()">💾 Guardar</button>
+      <div class="card-title">Fracción mínima de cobro</div>
+      <select class="form-control" id="fraccion-min">
+        <option value="15">15 minutos</option>
+        <option value="30" selected>30 minutos</option>
+        <option value="60">1 hora completa</option>
+      </select>
+      <button class="btn btn-success btn-mt" onclick="guardarFraccion()">💾 Guardar</button>
     </div>
   </div>
 
-  <!-- TAB CONFIG -->
   <div class="content" id="tab-config" style="display:none">
     <div class="card">
       <div class="card-title">PINs de acceso</div>
@@ -553,212 +355,257 @@
       <div class="card-title">Información del negocio</div>
       <div class="form-group">
         <label class="form-label">Nombre del estacionamiento</label>
-        <input class="form-control" id="cfg-nombre" type="text" placeholder="Estacionamiento XYZ">
+        <input class="form-control" id="cfg-nombre" type="text">
       </div>
       <div class="form-group">
         <label class="form-label">Dirección</label>
-        <input class="form-control" id="cfg-dir" type="text" placeholder="Calle, Colonia, Ciudad">
+        <input class="form-control" id="cfg-dir" type="text">
       </div>
       <div class="form-group">
-        <label class="form-label">Teléfono / WhatsApp quejas</label>
-        <input class="form-control" id="cfg-tel" type="tel" placeholder="951 000 0000">
+        <label class="form-label">Tel. quejas / WhatsApp</label>
+        <input class="form-control" id="cfg-tel" type="tel">
       </div>
       <button class="btn btn-success" onclick="guardarInfoNegocio()">💾 Guardar</button>
-    </div>
-    <div class="card">
-      <div class="card-title">Sincronización</div>
-      <p style="font-size:.85rem;color:var(--text-muted);margin-bottom:.75rem">
-        Registros pendientes de sync: <strong id="pending-count">0</strong>
-      </p>
-      <button class="btn btn-outline" onclick="forzarSync()">🔄 Forzar sync ahora</button>
     </div>
   </div>
 </div>
 
-<!-- SCRIPTS -->
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
   getFirestore, doc, setDoc, getDoc, getDocs,
-  collection, query, where, orderBy, limit,
-  enableIndexedDbPersistence, Timestamp
+  collection, query, where, orderBy, onSnapshot,
+  enableIndexedDbPersistence, serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
 
-// ─── FIREBASE INIT ───
-const firebaseConfig = {
+// ─── FIREBASE ───
+const app = initializeApp({
   apiKey: "AIzaSyAhPB0i7phzAa9XMLsCpzFMFr7khWIhCNM",
   authDomain: "anuncios-ogb.firebaseapp.com",
-  databaseURL: "https://anuncios-ogb-default-rtdb.firebaseio.com",
   projectId: "anuncios-ogb",
   storageBucket: "anuncios-ogb.firebasestorage.app",
   messagingSenderId: "22034025245",
   appId: "1:22034025245:web:26a1fbef1b025a46b9eff4"
-};
-const app = initializeApp(firebaseConfig);
-const db  = getFirestore(app);
+});
+const db = getFirestore(app);
 
-// Offline persistence
-try {
-  await enableIndexedDbPersistence(db);
-} catch(e) { console.log('Persistence:', e.code); }
+try { await enableIndexedDbPersistence(db); } catch(e) {}
 
 // ─── STATE ───
 let currentRole = 'operador';
-let pinBuffer   = '';
-let isOnline    = navigator.onLine;
-
-// Defaults
-const DEFAULT_CONFIG = {
-  pinOperador: '1234',
-  pinAdmin:    '0000',
-  tarifas: {
-    moto:      15,
-    auto:      25,
-    camioneta: 35,
-    pickup:    35,
-    otro:      25
-  },
+let pinBuffer = '';
+let CONFIG = {
+  pinOperador: '1234', pinAdmin: '0000',
+  tarifas: { moto:15, auto:25, camioneta:35, pickup:35, otro:25 },
   fraccionMin: 30,
-  negocio: {
-    nombre: 'Estacionamiento OGB',
-    direccion: '',
-    telefono: ''
-  }
+  negocio: { nombre:'Estacionamiento OGB', direccion:'', telefono:'' }
 };
-let CONFIG = { ...DEFAULT_CONFIG };
+
+// Listeners activos (para limpiar al logout)
+let unsubActivos = null;
+let unsubResumen = null;
 
 // ─── ONLINE/OFFLINE ───
-window.addEventListener('online',  () => { isOnline = true;  updateSyncUI(); forzarSync(); });
-window.addEventListener('offline', () => { isOnline = false; updateSyncUI(); });
-
-function updateSyncUI() {
+function setSyncUI(state) {
+  // state: 'online' | 'offline' | 'syncing'
+  const dots  = ['sync-dot','sync-dot-admin'];
+  const texts = ['sync-text','sync-text-admin'];
+  const labels = { online:'● En vivo', offline:'Sin conexión', syncing:'Sincronizando...' };
+  dots.forEach(id => {
+    const el = document.getElementById(id);
+    if(el) { el.className = 'sync-dot'; if(state!=='online') el.classList.add(state); }
+  });
+  texts.forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.textContent = labels[state] || '';
+  });
   const bar = document.getElementById('offline-bar');
-  ['sync-dot','sync-dot-admin'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.className = 'sync-dot' + (isOnline ? '' : ' offline');
-  });
-  ['sync-text','sync-text-admin'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = isOnline ? 'Conectado' : 'Offline';
-  });
-  if (bar) bar.className = 'offline-bar' + (isOnline ? '' : ' show');
+  if(bar) bar.className = 'offline-bar' + (state==='offline' ? ' show' : '');
 }
 
-// ─── CONFIG LOAD/SAVE (Firestore) ───
+window.addEventListener('online',  () => setSyncUI('online'));
+window.addEventListener('offline', () => setSyncUI('offline'));
+setSyncUI(navigator.onLine ? 'online' : 'offline');
+
+// ─── CONFIG ───
 async function loadConfig() {
   try {
     const snap = await getDoc(doc(db, 'config', 'main'));
-    if (snap.exists()) CONFIG = { ...DEFAULT_CONFIG, ...snap.data() };
+    if (snap.exists()) CONFIG = { ...CONFIG, ...snap.data() };
   } catch(e) {
-    // Use local defaults
     const local = localStorage.getItem('ogb_config');
-    if (local) CONFIG = JSON.parse(local);
+    if (local) try { CONFIG = { ...CONFIG, ...JSON.parse(local) }; } catch(e2){}
   }
-  renderTarifas();
-  renderConfigForm();
 }
 
 async function saveConfig() {
   localStorage.setItem('ogb_config', JSON.stringify(CONFIG));
+  setSyncUI('syncing');
   try {
     await setDoc(doc(db, 'config', 'main'), CONFIG);
-  } catch(e) { console.log('Config save offline, stored locally'); }
+    setSyncUI('online');
+  } catch(e) { setSyncUI(navigator.onLine ? 'online' : 'offline'); }
 }
 
-// ─── FOLIO GENERATOR ───
+// ─── FOLIO ───
 function generateFolio() {
-  // Get counter from localStorage, increment
   let n = parseInt(localStorage.getItem('ogb_folio') || '0') + 1;
   localStorage.setItem('ogb_folio', n);
-  return 'EST-' + String(n).padStart(5, '0');
+  return 'EST-' + String(n).padStart(5,'0');
 }
 
-// ─── PIN LOGIC ───
-window.selectRole = (role) => {
-  currentRole = role;
-  pinBuffer   = '';
+// ─── PIN ───
+window.selectRole = (role, btn) => {
+  currentRole = role; pinBuffer = '';
   updatePinDots();
   document.getElementById('pin-error').textContent = '';
   document.querySelectorAll('.pin-role-tab').forEach(b => b.classList.remove('active'));
-  event.target.classList.add('active');
+  btn.classList.add('active');
 };
-
 window.pinPress = (d) => {
   if (pinBuffer.length >= 4) return;
-  pinBuffer += d;
-  updatePinDots();
+  pinBuffer += d; updatePinDots();
   if (pinBuffer.length === 4) setTimeout(pinOk, 200);
 };
-
-window.pinDel = () => {
-  pinBuffer = pinBuffer.slice(0, -1);
-  updatePinDots();
-};
-
-window.pinOk = () => {
+window.pinDel = () => { pinBuffer = pinBuffer.slice(0,-1); updatePinDots(); };
+window.pinOk  = () => {
   const pin = currentRole === 'operador' ? CONFIG.pinOperador : CONFIG.pinAdmin;
   if (pinBuffer === pin) {
     document.getElementById('pin-error').textContent = '';
     showScreen(currentRole === 'operador' ? 'screen-operador' : 'screen-admin');
-    if (currentRole === 'admin') { cargarResumen(); }
-    if (currentRole === 'operador') { cargarActivos(); }
+    if (currentRole === 'admin') { renderTarifas(); renderConfigForm(); iniciarListenerResumen(); }
+    if (currentRole === 'operador') iniciarListenerActivos();
   } else {
     document.getElementById('pin-error').textContent = '❌ PIN incorrecto';
-    pinBuffer = '';
-    updatePinDots();
+    pinBuffer = ''; updatePinDots();
     navigator.vibrate && navigator.vibrate([100,50,100]);
   }
 };
-
 function updatePinDots() {
-  for (let i = 0; i < 4; i++) {
-    document.getElementById('d'+i).className = 'pin-dot' + (i < pinBuffer.length ? ' filled' : '');
-  }
+  for (let i=0; i<4; i++)
+    document.getElementById('d'+i).className = 'pin-dot'+(i<pinBuffer.length?' filled':'');
 }
 
-window.logout = () => {
-  pinBuffer = '';
-  updatePinDots();
-  showScreen('screen-pin');
-};
-
-// ─── SCREENS / TABS ───
+// ─── SCREENS ───
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.getElementById(id).classList.add('active');
 }
-
-function showTab(tabs, active) {
-  tabs.forEach(([contentId, btnIdx, parentSelector]) => {
-    const el = document.getElementById(contentId);
-    if (el) el.style.display = contentId === active ? '' : 'none';
-  });
-}
-
-window.opTab = (tab) => {
-  ['tab-entrada','tab-salida','tab-activos'].forEach(id => {
-    document.getElementById(id).style.display = id === 'tab-'+tab ? '' : 'none';
-  });
-  document.querySelectorAll('#screen-operador .tab-btn').forEach((b,i) => {
-    b.classList.toggle('active', ['entrada','salida','activos'][i] === tab);
-  });
-  if (tab === 'activos') cargarActivos();
+window.logout = () => {
+  // Limpiar listeners
+  if (unsubActivos) { unsubActivos(); unsubActivos = null; }
+  if (unsubResumen) { unsubResumen(); unsubResumen = null; }
+  pinBuffer = ''; updatePinDots();
+  showScreen('screen-pin');
 };
 
-window.adTab = (tab) => {
-  ['tab-resumen','tab-historial','tab-tarifas','tab-config'].forEach(id => {
-    document.getElementById(id).style.display = id === 'tab-'+tab ? '' : 'none';
-  });
-  document.querySelectorAll('#screen-admin .tab-btn').forEach((b,i) => {
-    b.classList.toggle('active', ['resumen','historial','tarifas','config'][i] === tab);
-  });
-  if (tab === 'historial') { 
+// ─── TABS ───
+window.opTab = (tab, btn) => {
+  ['tab-entrada','tab-salida','tab-activos'].forEach(id =>
+    document.getElementById(id).style.display = id==='tab-'+tab ? '' : 'none');
+  document.querySelectorAll('#screen-operador .tab-btn').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+};
+window.adTab = (tab, btn) => {
+  ['tab-resumen','tab-historial','tab-tarifas','tab-config'].forEach(id =>
+    document.getElementById(id).style.display = id==='tab-'+tab ? '' : 'none');
+  document.querySelectorAll('#screen-admin .tab-btn').forEach(b => b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  if (tab==='historial') {
     document.getElementById('filtro-fecha').value = new Date().toISOString().split('T')[0];
     filtrarHistorial();
   }
-  if (tab === 'tarifas') renderTarifas();
-  if (tab === 'config') { renderConfigForm(); actualizarPending(); }
+  if (tab==='tarifas') renderTarifas();
+  if (tab==='config')  renderConfigForm();
 };
+
+// ─── LISTENER ACTIVOS (tiempo real) ───
+function iniciarListenerActivos() {
+  const list = document.getElementById('activos-list');
+  list.innerHTML = '<div class="spinner">🔄 Conectando...</div>';
+
+  const q = query(
+    collection(db, 'tickets'),
+    where('estado','==','abierto'),
+    orderBy('entrada','desc')
+  );
+
+  if (unsubActivos) unsubActivos();
+  unsubActivos = onSnapshot(q, (snap) => {
+    if (snap.empty) {
+      list.innerHTML = '<div class="empty-state"><div class="icon">🅿️</div><p>Sin vehículos activos</p></div>';
+      return;
+    }
+    const now = new Date();
+    list.innerHTML = snap.docs.map(d => {
+      const t = d.data();
+      const diffMin = Math.ceil((now - new Date(t.entrada)) / 60000);
+      const horas = Math.floor(diffMin/60), mins = diffMin%60;
+      const tarifa = CONFIG.tarifas[t.tipo] || 25;
+      const aprox  = ((tarifa/60)*diffMin).toFixed(2);
+      return `<div class="ticket-item" onclick="irASalida('${t.folio}')">
+        <div class="folio">${t.folio}</div>
+        <div class="details">
+          <div class="placa">${tipoLabel(t.tipo)} ${t.color} • ${t.placa}</div>
+          <div class="tiempo">${formatTime(new Date(t.entrada))} • ${horas}h ${mins}m</div>
+        </div>
+        <div class="monto">≈$${aprox}</div>
+      </div>`;
+    }).join('');
+  }, (err) => {
+    // Si falla por índice faltante, usa caché local
+    console.log('Firestore query error:', err.code);
+    list.innerHTML = '<div class="empty-state"><div class="icon">⚠️</div><p>Configura índice en Firestore o revisa conexión</p></div>';
+  });
+}
+
+window.irASalida = (folio) => {
+  document.getElementById('folio-buscar').value = folio;
+  opTab('salida', document.querySelectorAll('#screen-operador .tab-btn')[1]);
+  buscarFolio();
+};
+
+// ─── LISTENER RESUMEN ADMIN (tiempo real) ───
+function iniciarListenerResumen() {
+  const hoy = new Date().toISOString().split('T')[0];
+
+  if (unsubResumen) unsubResumen();
+  const q = query(
+    collection(db, 'tickets'),
+    where('entrada', '>=', hoy + 'T00:00:00.000Z'),
+    orderBy('entrada','desc')
+  );
+
+  unsubResumen = onSnapshot(q, (snap) => {
+    const tickets  = snap.docs.map(d => d.data());
+    const activos  = tickets.filter(t => t.estado==='abierto');
+    const cerrados = tickets.filter(t => t.estado==='cerrado');
+    const ingreso  = cerrados.reduce((s,t) => s+(t.total||0), 0);
+    const tiempos  = cerrados.map(t => t.salida ? Math.ceil((new Date(t.salida)-new Date(t.entrada))/60000) : 0).filter(Boolean);
+    const prom     = tiempos.length ? Math.round(tiempos.reduce((a,b)=>a+b,0)/tiempos.length) : 0;
+
+    document.getElementById('stat-activos').textContent  = activos.length;
+    document.getElementById('stat-hoy').textContent      = tickets.length;
+    document.getElementById('stat-ingreso').textContent  = '$'+ingreso.toFixed(0);
+    document.getElementById('stat-promedio').textContent = prom+'m';
+
+    // Mini lista de activos en resumen
+    const now = new Date();
+    const rl  = document.getElementById('resumen-activos-list');
+    if (activos.length === 0) { rl.innerHTML = ''; return; }
+    rl.innerHTML = '<div class="card-title" style="font-size:.75rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-muted);margin-bottom:.5rem">Vehículos adentro</div>' +
+      activos.map(t => {
+        const diffMin = Math.ceil((now-new Date(t.entrada))/60000);
+        return `<div class="ticket-item" style="cursor:default">
+          <div class="folio">${t.folio}</div>
+          <div class="details">
+            <div class="placa">${tipoLabel(t.tipo)} ${t.color} • ${t.placa}</div>
+            <div class="tiempo">${formatTime(new Date(t.entrada))} • ${Math.floor(diffMin/60)}h ${diffMin%60}m</div>
+          </div>
+        </div>`;
+      }).join('');
+  }, () => {});
+}
 
 // ─── ENTRADA ───
 window.registrarEntrada = async () => {
@@ -768,92 +615,91 @@ window.registrarEntrada = async () => {
   if (!tipo)  { alert('Selecciona el tipo de vehículo'); return; }
   if (!placa) { alert('Ingresa la placa o VIN'); return; }
 
+  const btn = document.getElementById('btn-entrada');
+  btn.disabled = true; btn.textContent = 'Guardando...';
+
   const folio = generateFolio();
   const now   = new Date();
   const ticket = {
-    folio,
-    tipo,
-    color,
-    placa,
+    folio, tipo, color, placa,
     llaves:   document.getElementById('in-llaves').checked,
     pension:  document.getElementById('in-pension').checked,
     nombre:   document.getElementById('in-nombre').value.trim(),
     telefono: document.getElementById('in-tel').value.trim(),
     obs:      document.getElementById('in-obs').value.trim(),
     entrada:  now.toISOString(),
-    salida:   null,
-    total:    null,
-    estado:   'abierto',
-    createdAt: now.toISOString()
+    salida: null, total: null, estado: 'abierto'
   };
 
-  // Guardar local primero
-  saveTicketLocal(ticket);
-
-  // Sync Firestore
-  syncTicket(ticket);
+  setSyncUI('syncing');
+  try {
+    await setDoc(doc(db,'tickets',folio), ticket);
+    setSyncUI('online');
+  } catch(e) {
+    // Offline: guardar local y encolar
+    localStorage.setItem('ogb_t_'+folio, JSON.stringify(ticket));
+    const q = JSON.parse(localStorage.getItem('ogb_pending')||'[]');
+    q.push(folio); localStorage.setItem('ogb_pending', JSON.stringify(q));
+    setSyncUI('offline');
+  }
 
   // Limpiar form
-  ['in-tipo','in-color','in-placa','in-nombre','in-tel','in-obs'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el.tagName === 'SELECT') el.value = '';
-    else el.value = '';
-  });
-  document.getElementById('in-llaves').checked = false;
-  document.getElementById('in-pension').checked = false;
+  ['in-color','in-nombre','in-tel','in-obs'].forEach(id => document.getElementById(id).value='');
+  document.getElementById('in-tipo').value='';
+  document.getElementById('in-placa').value='';
+  document.getElementById('in-llaves').checked=false;
+  document.getElementById('in-pension').checked=false;
 
-  // Mostrar ticket e imprimir
-  mostrarTicketEntrada(ticket);
-};
+  btn.disabled=false; btn.textContent='🎫 Generar Ticket de Entrada';
 
-function mostrarTicketEntrada(ticket) {
-  const contenido = generarTextoTicket(ticket, 'entrada');
-  const html = `
-    <div class="card" style="margin-top:1rem">
-      <div class="card-title" style="color:var(--success)">✅ Ticket generado: ${ticket.folio}</div>
-      <div class="print-preview">${contenido}</div>
-      <button class="btn btn-primary" onclick="imprimirTicket('${ticket.folio}','entrada')">
-        🖨️ Imprimir ticket
-      </button>
+  // Mostrar preview
+  document.getElementById('ticket-entrada-preview').innerHTML = `
+    <div class="card" style="border-color:var(--success)">
+      <div class="card-title" style="color:var(--success)">✅ ${folio} registrado</div>
+      <div class="print-preview">${generarTextoTicket(ticket,'entrada')}</div>
+      <button class="btn btn-primary" onclick='imprimirTicket(${JSON.stringify(ticket)},"entrada")'>🖨️ Imprimir ticket</button>
     </div>`;
-  
-  // Insert after form
-  const existing = document.getElementById('ticket-entrada-preview');
-  if (existing) existing.remove();
-  const div = document.createElement('div');
-  div.id = 'ticket-entrada-preview';
-  div.innerHTML = html;
-  document.getElementById('tab-entrada').appendChild(div);
-  div.scrollIntoView({ behavior: 'smooth' });
-}
+  document.getElementById('ticket-entrada-preview').scrollIntoView({behavior:'smooth'});
+};
 
 // ─── SALIDA ───
 window.buscarFolio = async () => {
   const folio = document.getElementById('folio-buscar').value.trim().toUpperCase();
   if (!folio) return;
-  
-  const ticket = getTicketLocal(folio) || await getTicketFirestore(folio);
   const container = document.getElementById('salida-result');
-  
+  container.innerHTML = '<div class="spinner">🔍 Buscando...</div>';
+
+  // Buscar en Firestore primero, luego localStorage offline
+  let ticket = null;
+  try {
+    const snap = await getDoc(doc(db,'tickets',folio));
+    if (snap.exists()) ticket = snap.data();
+  } catch(e) {
+    const local = localStorage.getItem('ogb_t_'+folio);
+    if (local) ticket = JSON.parse(local);
+  }
+
   if (!ticket) {
     container.innerHTML = `<div class="card"><p style="color:var(--danger)">❌ Folio no encontrado: ${folio}</p></div>`;
     return;
   }
   if (ticket.estado === 'cerrado') {
-    container.innerHTML = `<div class="card"><p style="color:var(--warning)">⚠️ Este ticket ya fue cobrado</p>${renderTicketDetail(ticket)}</div>`;
+    container.innerHTML = `<div class="card">
+      <p style="color:var(--warning);margin-bottom:.75rem">⚠️ Ticket ya fue cobrado</p>
+      <div class="ticket-row"><span class="label">Total cobrado</span><span class="value">$${ticket.total}</span></div>
+      <div class="ticket-row"><span class="label">Salida</span><span class="value">${formatTime(new Date(ticket.salida))}</span></div>
+    </div>`;
     return;
   }
 
-  const ahora    = new Date();
-  const entrada  = new Date(ticket.entrada);
-  const diffMs   = ahora - entrada;
-  const diffMin  = Math.ceil(diffMs / 60000);
-  const tarifa   = CONFIG.tarifas[ticket.tipo] || 25;
-  const fraccion = CONFIG.fraccionMin || 30;
-  const periodos = Math.ceil(diffMin / fraccion);
-  const total    = parseFloat(((tarifa / 60) * fraccion * periodos).toFixed(2));
-  const horas    = Math.floor(diffMin / 60);
-  const minutos  = diffMin % 60;
+  const ahora   = new Date();
+  const entrada = new Date(ticket.entrada);
+  const diffMin = Math.ceil((ahora-entrada)/60000);
+  const tarifa  = CONFIG.tarifas[ticket.tipo] || 25;
+  const fracc   = CONFIG.fraccionMin || 30;
+  const periodos= Math.ceil(diffMin/fracc);
+  const total   = parseFloat(((tarifa/60)*fracc*periodos).toFixed(2));
+  const horas   = Math.floor(diffMin/60), mins = diffMin%60;
 
   container.innerHTML = `
     <div class="ticket-result">
@@ -863,380 +709,220 @@ window.buscarFolio = async () => {
       </div>
       <div class="ticket-row"><span class="label">Vehículo</span><span class="value">${tipoLabel(ticket.tipo)} ${ticket.color}</span></div>
       <div class="ticket-row"><span class="label">Placa/VIN</span><span class="value">${ticket.placa}</span></div>
-      <div class="ticket-row"><span class="label">Entrada</span><span class="value">${formatTime(entrada)}</span></div>
-      <div class="ticket-row"><span class="label">Ahora</span><span class="value">${formatTime(ahora)}</span></div>
-      <div class="ticket-row"><span class="label">Tiempo</span><span class="value">${horas}h ${minutos}m</span></div>
-      <div class="ticket-row"><span class="label">Tarifa/hr</span><span class="value">$${tarifa} MXN</span></div>
       ${ticket.llaves ? '<div class="ticket-row"><span class="label">Llaves</span><span class="value" style="color:var(--warning)">⚠️ Con llaves</span></div>' : ''}
+      <div class="ticket-row"><span class="label">Entrada</span><span class="value">${formatTime(entrada)}</span></div>
+      <div class="ticket-row"><span class="label">Tiempo</span><span class="value">${horas}h ${mins}m</span></div>
+      <div class="ticket-row"><span class="label">Tarifa/hr</span><span class="value">$${tarifa} MXN</span></div>
     </div>
     <div class="cobro-box">
       <div class="label">TOTAL A COBRAR</div>
       <div class="amount">$${total.toFixed(2)}</div>
-      <div class="label">${horas}h ${minutos}m • $${tarifa}/hr</div>
+      <div class="label">${horas}h ${mins}m · $${tarifa}/hr · fracc. ${fracc}min</div>
     </div>
-    <button class="btn btn-success" onclick="confirmarSalida('${folio}', ${total})">
+    <button class="btn btn-success" onclick="confirmarSalida('${folio}',${total})">
       ✅ Confirmar cobro y cerrar
     </button>`;
 };
 
 window.confirmarSalida = async (folio, total) => {
-  const ticket = getTicketLocal(folio) || await getTicketFirestore(folio);
+  let ticket = null;
+  try {
+    const snap = await getDoc(doc(db,'tickets',folio));
+    if (snap.exists()) ticket = snap.data();
+  } catch(e) {
+    const local = localStorage.getItem('ogb_t_'+folio);
+    if (local) ticket = JSON.parse(local);
+  }
   if (!ticket) return;
-  
-  ticket.salida  = new Date().toISOString();
-  ticket.total   = total;
-  ticket.estado  = 'cerrado';
 
-  saveTicketLocal(ticket);
-  syncTicket(ticket);
+  ticket.salida = new Date().toISOString();
+  ticket.total  = total;
+  ticket.estado = 'cerrado';
 
-  const contenido = generarTextoTicket(ticket, 'salida');
-  document.getElementById('salida-result').innerHTML = `
-    <div class="card" style="border-color:var(--success)">
-      <div class="card-title" style="color:var(--success)">✅ Cobro registrado</div>
-      <div class="print-preview">${contenido}</div>
-      <button class="btn btn-primary" onclick="imprimirTicket('${folio}','salida')">
-        🖨️ Imprimir comprobante
-      </button>
-    </div>`;
-  document.getElementById('folio-buscar').value = '';
-};
-
-// ─── ACTIVOS ───
-async function cargarActivos() {
-  const list = document.getElementById('activos-list');
-  const tickets = getAllTicketsLocal().filter(t => t.estado === 'abierto');
-  
-  if (tickets.length === 0) {
-    list.innerHTML = '<div class="empty-state"><div class="icon">🅿️</div><p>Sin vehículos activos</p></div>';
-    return;
+  setSyncUI('syncing');
+  try {
+    await setDoc(doc(db,'tickets',folio), ticket);
+    setSyncUI('online');
+  } catch(e) {
+    localStorage.setItem('ogb_t_'+folio, JSON.stringify(ticket));
+    setSyncUI('offline');
   }
 
-  const now = new Date();
-  list.innerHTML = tickets.sort((a,b) => new Date(b.entrada) - new Date(a.entrada)).map(t => {
-    const diffMin = Math.ceil((now - new Date(t.entrada)) / 60000);
-    const horas   = Math.floor(diffMin / 60);
-    const mins    = diffMin % 60;
-    const tarifa  = CONFIG.tarifas[t.tipo] || 25;
-    const aprox   = parseFloat(((tarifa / 60) * diffMin).toFixed(2));
-    return `
-      <div class="ticket-item" onclick="document.getElementById('folio-buscar').value='${t.folio}';opTab('salida');buscarFolio()">
-        <div class="folio">${t.folio}</div>
-        <div class="details">
-          <div class="placa">${tipoLabel(t.tipo)} ${t.color} • ${t.placa}</div>
-          <div class="tiempo">${formatTime(new Date(t.entrada))} • ${horas}h ${mins}m</div>
-        </div>
-        <div class="monto">≈$${aprox}</div>
-      </div>`;
-  }).join('');
-}
-
-// ─── RESUMEN ADMIN ───
-window.cargarResumen = async () => {
-  const tickets = getAllTicketsLocal();
-  const hoy     = new Date().toISOString().split('T')[0];
-  const deHoy   = tickets.filter(t => t.entrada.startsWith(hoy));
-  const activos = tickets.filter(t => t.estado === 'abierto');
-  const cerrados= deHoy.filter(t => t.estado === 'cerrado');
-  const ingreso = cerrados.reduce((s, t) => s + (t.total || 0), 0);
-  const tiempos = cerrados.map(t => {
-    if (!t.salida) return 0;
-    return Math.ceil((new Date(t.salida) - new Date(t.entrada)) / 60000);
-  }).filter(Boolean);
-  const promedio = tiempos.length ? Math.round(tiempos.reduce((a,b)=>a+b,0)/tiempos.length) : 0;
-
-  document.getElementById('stat-activos').textContent = activos.length;
-  document.getElementById('stat-hoy').textContent     = deHoy.length;
-  document.getElementById('stat-ingreso').textContent = '$' + ingreso.toFixed(0);
-  document.getElementById('stat-promedio').textContent= promedio + 'm';
+  document.getElementById('salida-result').innerHTML = `
+    <div class="card" style="border-color:var(--success)">
+      <div class="card-title" style="color:var(--success)">✅ Cobrado: $${total.toFixed(2)}</div>
+      <div class="print-preview">${generarTextoTicket(ticket,'salida')}</div>
+      <button class="btn btn-primary" onclick='imprimirTicket(${JSON.stringify(ticket)},"salida")'>🖨️ Imprimir comprobante</button>
+    </div>`;
+  document.getElementById('folio-buscar').value='';
 };
 
 // ─── HISTORIAL ───
-window.filtrarHistorial = () => {
+window.filtrarHistorial = async () => {
   const fecha = document.getElementById('filtro-fecha').value;
-  const todos  = getAllTicketsLocal();
-  const filtrados = fecha ? todos.filter(t => t.entrada.startsWith(fecha)) : todos;
-  const list = document.getElementById('historial-list');
-  
-  if (filtrados.length === 0) {
-    list.innerHTML = '<div class="empty-state"><div class="icon">📋</div><p>Sin registros para esta fecha</p></div>';
-    return;
-  }
+  const list  = document.getElementById('historial-list');
+  list.innerHTML = '<div class="spinner">🔄 Cargando...</div>';
 
-  list.innerHTML = filtrados.sort((a,b) => new Date(b.entrada)-new Date(a.entrada)).map(t => `
-    <div class="ticket-item">
-      <div class="folio">${t.folio}</div>
-      <div class="details">
-        <div class="placa">${tipoLabel(t.tipo)} • ${t.placa}</div>
-        <div class="tiempo">${formatTime(new Date(t.entrada))}${t.salida ? ' → '+formatTime(new Date(t.salida)) : ' (activo)'}</div>
-      </div>
-      <div class="${t.estado==='cerrado'?'monto':''}">
-        ${t.estado==='cerrado' ? '$'+t.total : '<span style="color:var(--warning)">Activo</span>'}
-      </div>
-    </div>`).join('');
+  try {
+    const q = query(
+      collection(db,'tickets'),
+      where('entrada','>=', fecha+'T00:00:00.000Z'),
+      where('entrada','<=', fecha+'T23:59:59.999Z'),
+      orderBy('entrada','desc')
+    );
+    const snap = await getDocs(q);
+    if (snap.empty) { list.innerHTML='<div class="empty-state"><div class="icon">📋</div><p>Sin registros</p></div>'; return; }
+    list.innerHTML = snap.docs.map(d => {
+      const t = d.data();
+      const diffMin = t.salida ? Math.ceil((new Date(t.salida)-new Date(t.entrada))/60000) : null;
+      return `<div class="ticket-item">
+        <div class="folio">${t.folio}</div>
+        <div class="details">
+          <div class="placa">${tipoLabel(t.tipo)} ${t.color} · ${t.placa}</div>
+          <div class="tiempo">${formatTime(new Date(t.entrada))}${t.salida?' → '+formatTime(new Date(t.salida)):' (activo)'}${diffMin?' · '+(Math.floor(diffMin/60))+'h'+(diffMin%60)+'m':''}</div>
+        </div>
+        <div class="${t.estado==='cerrado'?'monto':''}">${t.estado==='cerrado'?'$'+t.total:'<span style="color:var(--warning)">Activo</span>'}</div>
+      </div>`;
+    }).join('');
+  } catch(e) {
+    list.innerHTML='<div class="empty-state"><div class="icon">⚠️</div><p>Error al cargar. Revisa conexión.</p></div>';
+  }
 };
 
 // ─── TARIFAS ───
 function renderTarifas() {
   const tipos = [
-    { key:'moto', label:'🏍️ Motocicleta' },
-    { key:'auto', label:'🚗 Automóvil' },
-    { key:'camioneta', label:'🚙 Camioneta/SUV' },
-    { key:'pickup', label:'🛻 Pickup' },
-    { key:'otro', label:'🚌 Otro' }
+    {key:'moto',label:'🏍️ Motocicleta'},{key:'auto',label:'🚗 Automóvil'},
+    {key:'camioneta',label:'🚙 Camioneta/SUV'},{key:'pickup',label:'🛻 Pickup'},{key:'otro',label:'🚌 Otro'}
   ];
-  document.getElementById('tarifas-list').innerHTML = tipos.map(t => `
-    <div class="tarifa-item">
+  document.getElementById('tarifas-list').innerHTML = tipos.map(t =>
+    `<div class="tarifa-item">
       <span class="tipo">${t.label}</span>
-      <input class="tarifa-input" id="tarifa-${t.key}" type="number" value="${CONFIG.tarifas[t.key] || 25}" min="0">
+      <input class="tarifa-input" id="tarifa-${t.key}" type="number" value="${CONFIG.tarifas[t.key]||25}" min="0">
       <span style="font-size:.8rem;color:var(--text-muted)">/hr</span>
     </div>`).join('');
-  document.getElementById('fraccion-min').value = CONFIG.fraccionMin || 30;
+  document.getElementById('fraccion-min').value = CONFIG.fraccionMin||30;
 }
 
 window.guardarTarifas = async () => {
   ['moto','auto','camioneta','pickup','otro'].forEach(k => {
-    CONFIG.tarifas[k] = parseFloat(document.getElementById('tarifa-'+k).value) || 0;
+    CONFIG.tarifas[k] = parseFloat(document.getElementById('tarifa-'+k).value)||0;
   });
-  await saveConfig();
-  alert('✅ Tarifas guardadas');
+  await saveConfig(); alert('✅ Tarifas guardadas');
 };
-
-window.guardarConfig = async () => {
+window.guardarFraccion = async () => {
   CONFIG.fraccionMin = parseInt(document.getElementById('fraccion-min').value);
-  await saveConfig();
-  alert('✅ Configuración guardada');
+  await saveConfig(); alert('✅ Guardado');
 };
 
 // ─── CONFIG ───
 function renderConfigForm() {
-  document.getElementById('cfg-nombre').value = CONFIG.negocio?.nombre || '';
-  document.getElementById('cfg-dir').value    = CONFIG.negocio?.direccion || '';
-  document.getElementById('cfg-tel').value    = CONFIG.negocio?.telefono || '';
+  document.getElementById('cfg-nombre').value = CONFIG.negocio?.nombre||'';
+  document.getElementById('cfg-dir').value    = CONFIG.negocio?.direccion||'';
+  document.getElementById('cfg-tel').value    = CONFIG.negocio?.telefono||'';
 }
-
 window.guardarPins = async () => {
   const op = document.getElementById('pin-op-new').value.trim();
   const ad = document.getElementById('pin-ad-new').value.trim();
-  if (op && !/^\d{4}$/.test(op)) { alert('El PIN debe ser de 4 dígitos numéricos'); return; }
-  if (ad && !/^\d{4}$/.test(ad)) { alert('El PIN debe ser de 4 dígitos numéricos'); return; }
+  if (op && !/^\d{4}$/.test(op)) { alert('PIN debe ser 4 dígitos'); return; }
+  if (ad && !/^\d{4}$/.test(ad)) { alert('PIN debe ser 4 dígitos'); return; }
   if (op) CONFIG.pinOperador = op;
   if (ad) CONFIG.pinAdmin    = ad;
   await saveConfig();
-  document.getElementById('pin-op-new').value = '';
-  document.getElementById('pin-ad-new').value = '';
+  document.getElementById('pin-op-new').value='';
+  document.getElementById('pin-ad-new').value='';
   alert('✅ PINs actualizados');
 };
-
 window.guardarInfoNegocio = async () => {
   CONFIG.negocio = {
     nombre:    document.getElementById('cfg-nombre').value.trim(),
     direccion: document.getElementById('cfg-dir').value.trim(),
     telefono:  document.getElementById('cfg-tel').value.trim()
   };
-  await saveConfig();
-  alert('✅ Información guardada');
+  await saveConfig(); alert('✅ Guardado');
 };
 
-function actualizarPending() {
-  const pending = JSON.parse(localStorage.getItem('ogb_pending') || '[]');
-  document.getElementById('pending-count').textContent = pending.length;
-}
-
-window.forzarSync = async () => {
-  if (!isOnline) { alert('Sin conexión a internet'); return; }
-  const pending = JSON.parse(localStorage.getItem('ogb_pending') || '[]');
-  let synced = 0;
-  for (const folio of pending) {
-    const t = getTicketLocal(folio);
-    if (t) {
-      try {
-        await setDoc(doc(db, 'tickets', folio), t);
-        synced++;
-      } catch(e) { console.log('Sync error:', e); }
-    }
-  }
-  localStorage.setItem('ogb_pending', '[]');
-  actualizarPending();
-  if (synced > 0) alert(`✅ ${synced} registros sincronizados`);
-};
-
-// ─── LOCAL STORAGE ───
-function saveTicketLocal(ticket) {
-  const all = getAllTicketsLocalMap();
-  all[ticket.folio] = ticket;
-  localStorage.setItem('ogb_tickets', JSON.stringify(all));
-  // Queue for sync
-  const pending = JSON.parse(localStorage.getItem('ogb_pending') || '[]');
-  if (!pending.includes(ticket.folio)) pending.push(ticket.folio);
-  localStorage.setItem('ogb_pending', JSON.stringify(pending));
-}
-
-function getTicketLocal(folio) {
-  return getAllTicketsLocalMap()[folio] || null;
-}
-
-function getAllTicketsLocalMap() {
-  return JSON.parse(localStorage.getItem('ogb_tickets') || '{}');
-}
-
-function getAllTicketsLocal() {
-  return Object.values(getAllTicketsLocalMap());
-}
-
-// ─── FIRESTORE ───
-async function syncTicket(ticket) {
-  try {
-    await setDoc(doc(db, 'tickets', ticket.folio), ticket);
-    // Remove from pending
-    const pending = JSON.parse(localStorage.getItem('ogb_pending') || '[]');
-    localStorage.setItem('ogb_pending', JSON.stringify(pending.filter(f => f !== ticket.folio)));
-  } catch(e) {
-    console.log('Sync queued for later:', ticket.folio);
-  }
-}
-
-async function getTicketFirestore(folio) {
-  try {
-    const snap = await getDoc(doc(db, 'tickets', folio));
-    if (snap.exists()) {
-      const t = snap.data();
-      saveTicketLocal(t); // cache locally
-      return t;
-    }
-  } catch(e) { return null; }
-  return null;
-}
-
-// ─── PRINT (Web Bluetooth) ───
-window.imprimirTicket = async (folio, tipo) => {
-  const ticket = getTicketLocal(folio);
-  if (!ticket) return;
+// ─── IMPRESIÓN BLUETOOTH ───
+window.imprimirTicket = async (ticket, tipo) => {
   const texto = generarTextoTicket(ticket, tipo);
-  
-  if (!navigator.bluetooth) {
-    alert('Bluetooth no disponible en este navegador. Usa Chrome en Android.');
-    return;
-  }
-
+  if (!navigator.bluetooth) { alert('Usa Chrome en Android para imprimir por Bluetooth'); return; }
   try {
     const device = await navigator.bluetooth.requestDevice({
-      filters: [{ services: ['000018f0-0000-1000-8000-00805f9b34fb'] }],
-      optionalServices: ['000018f0-0000-1000-8000-00805f9b34fb']
+      filters: [{services:['000018f0-0000-1000-8000-00805f9b34fb']}],
+      optionalServices:['000018f0-0000-1000-8000-00805f9b34fb']
     });
     const server  = await device.gatt.connect();
     const service = await server.getPrimaryService('000018f0-0000-1000-8000-00805f9b34fb');
     const char    = await service.getCharacteristic('00002af1-0000-1000-8000-00805f9b34fb');
-    
     const encoder = new TextEncoder();
-    // ESC/POS init + text + cut
-    const init   = new Uint8Array([0x1B, 0x40]); // ESC @
-    const cut    = new Uint8Array([0x1D, 0x56, 0x00]); // Full cut
-    const data   = encoder.encode(texto + '\n\n\n');
-    
-    await char.writeValue(init);
-    // Send in chunks of 20 bytes (BLE MTU)
-    for (let i = 0; i < data.length; i += 20) {
-      await char.writeValue(data.slice(i, i + 20));
-    }
-    await char.writeValue(cut);
+    await char.writeValue(new Uint8Array([0x1B,0x40]));
+    const data = encoder.encode(texto+'\n\n\n');
+    for (let i=0; i<data.length; i+=20) await char.writeValue(data.slice(i,i+20));
+    await char.writeValue(new Uint8Array([0x1D,0x56,0x00]));
     device.gatt.disconnect();
   } catch(e) {
-    console.error('BT Error:', e);
-    if (e.name !== 'NotFoundError') alert('Error de impresión: ' + e.message);
+    if (e.name!=='NotFoundError') alert('Error de impresión: '+e.message);
   }
 };
 
 // ─── TICKET TEXT ───
 function generarTextoTicket(ticket, tipo) {
-  const negocio  = CONFIG.negocio || {};
-  const nombre   = negocio.nombre || 'Estacionamiento OGB';
-  const dir      = negocio.direccion || '';
-  const tel      = negocio.telefono || '';
-  const entrada  = new Date(ticket.entrada);
-  const sep      = '--------------------------------';
+  const neg = CONFIG.negocio||{};
+  const sep = '--------------------------------';
+  const ent = new Date(ticket.entrada);
+  if (tipo==='entrada') return [
+    centrar(neg.nombre||'Estacionamiento OGB',32),
+    neg.direccion ? centrar(neg.direccion,32) : '',
+    sep,
+    `FOLIO:   ${ticket.folio}`,
+    `Entrada: ${formatTime(ent)}`,
+    sep,
+    `Tipo:    ${tipoLabel(ticket.tipo)}`,
+    `Color:   ${ticket.color||'-'}`,
+    `Placa:   ${ticket.placa}`,
+    ticket.llaves   ? `Llaves:  SI ⚠️` : '',
+    ticket.pension  ? `Pension: SI`    : '',
+    ticket.nombre   ? `Cliente: ${ticket.nombre}` : '',
+    ticket.obs      ? `Obs:     ${ticket.obs}`     : '',
+    sep,
+    centrar('Conserve este ticket',32),
+    neg.telefono ? `Quejas: ${neg.telefono}` : '',
+  ].filter(Boolean).join('\n');
 
-  if (tipo === 'entrada') {
-    return [
-      centrar(nombre, 32),
-      dir ? centrar(dir, 32) : '',
-      sep,
-      `FOLIO: ${ticket.folio}`,
-      `Entrada: ${formatTime(entrada)}`,
-      sep,
-      `Tipo:    ${tipoLabel(ticket.tipo)}`,
-      `Color:   ${ticket.color || '-'}`,
-      `Placa:   ${ticket.placa}`,
-      ticket.llaves    ? `Llaves:  SI ⚠️`   : '',
-      ticket.pension   ? `Pension: SI`       : '',
-      ticket.nombre    ? `Cliente: ${ticket.nombre}` : '',
-      ticket.obs       ? `Obs:     ${ticket.obs}`    : '',
-      sep,
-      'Conserve este ticket',
-      tel ? `Quejas: ${tel}` : '',
-    ].filter(Boolean).join('\n');
-  } else {
-    const salida  = new Date(ticket.salida);
-    const diffMin = Math.ceil((salida - entrada) / 60000);
-    const horas   = Math.floor(diffMin / 60);
-    const mins    = diffMin % 60;
-    return [
-      centrar(nombre, 32),
-      dir ? centrar(dir, 32) : '',
-      sep,
-      `COMPROBANTE DE SALIDA`,
-      `FOLIO: ${ticket.folio}`,
-      sep,
-      `Tipo:    ${tipoLabel(ticket.tipo)}`,
-      `Placa:   ${ticket.placa}`,
-      `Entrada: ${formatTime(entrada)}`,
-      `Salida:  ${formatTime(salida)}`,
-      `Tiempo:  ${horas}h ${mins}m`,
-      sep,
-      centrar(`TOTAL: $${ticket.total?.toFixed(2)} MXN`, 32),
-      sep,
-      centrar('¡Gracias!', 32),
-      tel ? `Quejas: ${tel}` : '',
-    ].filter(Boolean).join('\n');
-  }
+  const sal = new Date(ticket.salida);
+  const diffMin = Math.ceil((sal-ent)/60000);
+  return [
+    centrar(neg.nombre||'Estacionamiento OGB',32),
+    sep,
+    `COMPROBANTE DE SALIDA`,
+    `FOLIO:   ${ticket.folio}`,
+    sep,
+    `Tipo:    ${tipoLabel(ticket.tipo)}`,
+    `Placa:   ${ticket.placa}`,
+    `Entrada: ${formatTime(ent)}`,
+    `Salida:  ${formatTime(sal)}`,
+    `Tiempo:  ${Math.floor(diffMin/60)}h ${diffMin%60}m`,
+    sep,
+    centrar(`TOTAL: $${ticket.total?.toFixed(2)} MXN`,32),
+    sep,
+    centrar('¡Gracias!',32),
+    neg.telefono ? `Quejas: ${neg.telefono}` : '',
+  ].filter(Boolean).join('\n');
 }
 
-function centrar(str, ancho) {
-  const spaces = Math.max(0, Math.floor((ancho - str.length) / 2));
-  return ' '.repeat(spaces) + str;
+function centrar(str,w) { return ' '.repeat(Math.max(0,Math.floor((w-str.length)/2)))+str; }
+function formatTime(d) {
+  return d.toLocaleString('es-MX',{day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit',hour12:true});
 }
-
-// ─── HELPERS ───
-function formatTime(date) {
-  return date.toLocaleString('es-MX', {
-    day:'2-digit', month:'2-digit', year:'numeric',
-    hour:'2-digit', minute:'2-digit', hour12: true
-  });
-}
-
-function tipoLabel(tipo) {
-  const map = { moto:'Moto', auto:'Auto', camioneta:'Camioneta', pickup:'Pickup', otro:'Otro' };
-  return map[tipo] || tipo;
-}
-
-function renderTicketDetail(ticket) {
-  return `
-    <div class="ticket-row"><span class="label">Folio</span><span class="value">${ticket.folio}</span></div>
-    <div class="ticket-row"><span class="label">Vehículo</span><span class="value">${tipoLabel(ticket.tipo)} ${ticket.color}</span></div>
-    <div class="ticket-row"><span class="label">Placa</span><span class="value">${ticket.placa}</span></div>
-    <div class="ticket-row"><span class="label">Total</span><span class="value">$${ticket.total}</span></div>`;
-}
+function tipoLabel(t) { return {moto:'Moto',auto:'Auto',camioneta:'Camioneta',pickup:'Pickup',otro:'Otro'}[t]||t; }
 
 // ─── INIT ───
 await loadConfig();
-updateSyncUI();
+setSyncUI(navigator.onLine ? 'online' : 'offline');
 </script>
-
-<!-- SERVICE WORKER REGISTRATION -->
 <script>
-if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(() => {});
-}
+if ('serviceWorker' in navigator)
+  navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>
